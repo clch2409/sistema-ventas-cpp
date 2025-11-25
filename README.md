@@ -12,7 +12,8 @@ Tomen en consideración que el archivo main siempre esté en la carpeta principa
 ## Clases, atributos y metodos
 
 - Entidades del negocio
-  - Cliente -> Todos los clientes que se registren en el sistema
+  - Cliente -> Atributos y métodos para el cliente
+  - Clientes -> Métodos CRUD para la clase Cliente
   - Producto -> Los productos a vender
 - Clases de giro de negocio
   - Sistema -> Aquí se realizan todas las acciones de CRUD para cada una de las clases
