@@ -1,12 +1,22 @@
+#include <string>
+
 class Cliente{
   private:
     int id;
-    char nombre[30], apPaterno[25], apMaterno[25];
+    std::string nombre, apPaterno, apMaterno, telefono;
+    
 
   public:
     Cliente();
-    Cliente(int id, const char* nombre, const char* apPaterno, const char* apMaterno);
-    void setNombre(const char* nombre);
+    Cliente(int id, const std::string& nombre, const std::string& apPaterno, const std::string& apMaterno, const std::string& telefono);
+    void setNombre(const std::string nombre);
+    void setApPaterno(const std::string apPaterno);
+    void setApMaterno(const std::string apMaterno);
+    void setTelefono(const std::string telefono);
+    std::string getNombre() const;
+    std::string getApPaterno() const;
+    std::string getApMaterno() const;
+    std::string getTelefono() const;
     void mostrarInfo() const;
 };
 
