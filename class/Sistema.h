@@ -5,13 +5,8 @@ using namespace std; //ojo Siempre usar namespace para que no salgan errores con
 
 class Sistema{
   private:
-    int clientesIngresados = 0;
-    vector<Cliente> clientes;
-
-  
+    void menuClientes();
   public:
-    void agregarClientes();
-    void listarClientes();
-    void buscarClientePorId();
-    void editarCliente();
+    Sistema();
+    void iniciar();
 };
