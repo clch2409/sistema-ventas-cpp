@@ -1,27 +1,80 @@
 #include <iostream>
 #include <string>
+#include <cstdlib>
+#include <iomanip>
+#include <conio.h>
 #include "../class/Clientes.h"
+#include "../class/Sistema.h"
+
 using namespace std;
+
+Sistema sistema;
 
 void Clientes::agregarClientes(){
   this->clientesIngresados++;
   Cliente c;
 
   int id = this->clientesIngresados;
-  std::string nombre, apPaterno, apMaterno, telefono;
+  std::string nombre, apPaterno, apMaterno, telefono, confirmar = "N";
 
-  cout << "Ingrese el nombre del cliente: ";
-  cin >> nombre;
+  do{
+    std::cout << "=====================================\n";
+    std::cout << "        AGREGAR NUEVO CLIENTE        \n";
+    std::cout << "=====================================\n";
+    std::cout << "Id asignado: " << id << "\n\n";
+    // Pedir datos permitiendo espacios en los nombres
+    do {
+      std::cout << "Ingrese el nombre del cliente: ";
+      std::getline(cin >> ws, nombre);
+      if (nombre.empty()) std::cout << "  -> El nombre no puede estar vacío. Intente de nuevo.\n";
+    } while (nombre.empty());
 
-  cout << "Ingrese el apellido paterno del cliente: ";
-  cin >> apPaterno;
+    do {
+      std::cout << "Ingrese el apellido paterno del cliente: ";
+      std::getline(cin, apPaterno);
+      if (apPaterno.empty()) std::cout << "  -> El apellido paterno no puede estar vacío. Intente de nuevo.\n";
+    } while (apPaterno.empty());
 
-  cout << "Ingrese el apellido materno del cliente: ";
-  cin >> apMaterno;
+    do {
+      std::cout << "Ingrese el apellido materno del cliente (opcional): ";
+      std::getline(cin, apMaterno);
+      if (apMaterno.empty()) std::cout << "  -> El apellido materno no puede estar vacío. Intente de nuevo.\n";
+    } while (apMaterno.empty());
 
-  cout << "Ingrese el telefono del cliente: ";
-  cin >> telefono;
+    do {
+      std::cout << "Ingrese el teléfono del cliente: ";
+      std::getline(cin, telefono);
+      if (telefono.empty()) std::cout << "  -> El teléfono no puede estar vacío. Intente de nuevo.\n";
+    } while (telefono.empty());
 
+    do
+    {
+      std::cout << "\n========================================\n";
+      std::cout << "          RESUMEN DEL NUEVO CLIENTE     \n";
+      std::cout << "========================================\n\n";
+      string apMaternoDisplay = apMaterno.empty() ? "(sin apellido materno)" : apMaterno;
+      std::cout << left << setw(20) << "ID:" << id << "\n";
+      std::cout << left << setw(20) << "Nombre:" << nombre << "\n";
+      std::cout << left << setw(20) << "Apellido paterno:" << apPaterno << "\n";
+      std::cout << left << setw(20) << "Apellido materno:" << apMaternoDisplay << "\n";
+      std::cout << left << setw(20) << "Teléfono:" << telefono << "\n\n";
+      std::cout << "----------------------------------------\n";
+      std::cout << "¿Confirma que los datos son correctos? (S/N): ";
+      std::getline(cin, confirmar);
+      confirmar = toupper(confirmar[0]);
+      if (confirmar != "S" && confirmar != "N") {
+        sistema.mostrarError("Opción no válida. Por favor ingrese 'S' para Sí o 'N' para No.");
+      }
+    } while (confirmar != "S" && confirmar != "N");
+    
+    
+  }
+  while(confirmar != "S");
+
+  std::cout << "Presione Enter para continuar...";
+  getche();
+
+  c.setId(id);
   c.setNombre(nombre);
   c.setApPaterno(apPaterno);
   c.setApMaterno(apMaterno);
@@ -30,9 +83,122 @@ void Clientes::agregarClientes(){
   this->clientes.push_back(c);
 };
 
+Cliente* Clientes::buscarClientePorId(int id){
+  for (Cliente& cliente : this->clientes){
+    if (cliente.getId() == id){
+      return &cliente;
+    }
+  }
+  return nullptr;
+}
+
 void Clientes::listarClientes(){
-  cout << "Listado de Clientes: " << endl;
-  for (const Cliente cliente : this->clientes){
+  std::cout << "\n=====================================\n";
+  std::cout << "        LISTA DE CLIENTES        \n";
+  std::cout << "=====================================\n\n";
+  std::cout << "Total de clientes registrados: " << this->clientes.size() << "\n\n";
+  std::cout << "-------------------------------------\n";
+  std::cout << left << setw(5) << "ID" 
+       << setw(20) << "NOMBRE" 
+       << setw(20) << "APELLIDO PATERNO" 
+       << setw(20) << "APELLIDO MATERNO" 
+       << setw(15) << "TELEFONO" << "\n";
+  std::cout << "----------------------------------------------------------------------\n";
+  for (const Cliente& cliente : this->clientes){
     cliente.mostrarInfo();
+    std::cout << "--------------------------------------------------------------------\n";
+  }
+  std::cout << "Presione Enter para continuar...";
+  getche();
+}
+
+bool Clientes::verificarClientesIngresados(){
+  if (this->clientesIngresados == 0){
+    
+    return false;
+  }
+  return true;
+}
+
+void Clientes::editarCliente(){
+  int i, id;
+  this->listarClientes();
+  std::string nombre, apPaterno, apMaterno, telefono, confirmar = "N";
+  Cliente* cEncontrado = nullptr;
+  do
+  {
+    std::cout << "Ingrese el ID del cliente que desea editar: ";
+    cin >> id;
+    
+    cEncontrado = buscarClientePorId(id);
+
+    if (cEncontrado == nullptr){
+      sistema.mostrarError("No se encontró un cliente con el ID proporcionado.");
+      return;
+    }
+  } while (cEncontrado == nullptr);
+  
+
+  
+
+  do{
+    std::cout << "\n=====================================\n";
+  std::cout << "        EDITAR CLIENTE        \n";
+  std::cout << "=====================================\n\n";
+  std::cout << "Cliente encontrado con id:" << cEncontrado->getId() << "\n";
+
+    do {
+      std::cout << "Ingrese el nombre del cliente: ";
+      std::getline(cin >> ws, nombre);
+      if (nombre.empty()) sistema.mostrarError("El nombre no puede estar vacío. Intente de nuevo.");
+    } while (nombre.empty());
+
+    do {
+      std::cout << "Ingrese el apellido paterno del cliente: ";
+      std::getline(cin, apPaterno);
+      if (apPaterno.empty()) sistema.mostrarError("El apellido paterno no puede estar vacío. Intente de nuevo.");
+    } while (apPaterno.empty());
+
+    do {
+      std::cout << "Ingrese el apellido materno del cliente (opcional): ";
+      std::getline(cin, apMaterno);
+      if (apMaterno.empty()) sistema.mostrarError("El apellido materno no puede estar vacío. Intente de nuevo.");
+    } while (apMaterno.empty());
+
+    do {
+      std::cout << "Ingrese el teléfono del cliente: ";
+      std::getline(cin, telefono);
+      if (telefono.empty()) sistema.mostrarError("El teléfono no puede estar vacío. Intente de nuevo.");
+    } while (telefono.empty());
+
+    std::cout << "\n========================================\n";
+    std::cout << "          RESUMEN DEL CLIENTE ACTUALIZADO     \n";
+    std::cout << "========================================\n\n";
+    string apMaternoDisplay = apMaterno.empty() ? "(sin apellido materno)" : apMaterno;
+    std::cout << left << setw(20) << "ID:" << id << "\n";
+    std::cout << left << setw(20) << "Nombre:" << nombre << "\n";
+    std::cout << left << setw(20) << "Apellido paterno:" << apPaterno << "\n";
+    std::cout << left << setw(20) << "Apellido materno:" << apMaternoDisplay << "\n";
+    std::cout << left << setw(20) << "Teléfono:" << telefono << "\n\n";
+    std::cout << "----------------------------------------\n";
+    std::cout << "¿Confirma que los datos son correctos? (S/N): ";
+    std::getline(cin, confirmar);
+    confirmar = toupper(confirmar[0]);
+    if (confirmar != "S" && confirmar != "N") {
+      sistema.mostrarError("Opción no válida. Por favor ingrese 'S' para Sí o 'N' para No.");
+    }
+  }
+  while(confirmar != "S");
+
+  cEncontrado->setNombre(nombre);
+  cEncontrado->setApPaterno(apPaterno);
+  cEncontrado->setApMaterno(apMaterno);
+  cEncontrado->setTelefono(telefono);
+
+  for (i = 0; i < this->clientes.size(); i++){
+    if (this->clientes[i].getId() == id){
+      this->clientes[i] = *cEncontrado;
+      break;
+    }
   }
 }

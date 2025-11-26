@@ -1,4 +1,5 @@
-#include "Cliente.h"
+#include "../class/Cliente.h"
+#include <iomanip>
 #include <iostream>
 #include <string>
 
@@ -17,8 +18,20 @@ Cliente::Cliente(int id, const string& nombre, const string& apPaterno, const st
 }
 
 void Cliente::mostrarInfo() const{
-  cout << " -" << this->nombre;
+  cout << left << setw(5) << this->getId()
+       << setw(20) << this->getNombre()
+       << setw(20) << this->getApPaterno()
+       << setw(20) << this->getApMaterno()
+       << setw(15) << this->getTelefono() << "\n";
 }
+
+void Cliente::setId(int id){
+  this->id = id;
+};
+
+int Cliente::getId() const{
+  return this->id;
+};
 
 void Cliente::setNombre(const std::string nombre){
   this->nombre = nombre;

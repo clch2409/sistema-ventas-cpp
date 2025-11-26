@@ -12,10 +12,7 @@ int main()
 
     Sistema sistemaVentas;
 
-    for (int i = 0; i < 3; i++){
-        sistemaVentas.agregarClientes();
-    }
-    sistemaVentas.listarClientes();
+    sistemaVentas.iniciarSistema();
 
     return 0;
 }

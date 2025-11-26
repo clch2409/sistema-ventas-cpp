@@ -10,8 +10,8 @@ class Clientes{
   public:
     void agregarClientes();
     void listarClientes();
-    Cliente* buscarClientePorId();
+    Cliente* buscarClientePorId(int id);
     void editarCliente();
-
+    bool verificarClientesIngresados();
 
 };

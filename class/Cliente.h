@@ -9,10 +9,12 @@ class Cliente{
   public:
     Cliente();
     Cliente(int id, const std::string& nombre, const std::string& apPaterno, const std::string& apMaterno, const std::string& telefono);
+    void setId(int id);
     void setNombre(const std::string nombre);
     void setApPaterno(const std::string apPaterno);
     void setApMaterno(const std::string apMaterno);
     void setTelefono(const std::string telefono);
+    int getId() const;
     std::string getNombre() const;
     std::string getApPaterno() const;
     std::string getApMaterno() const;
