@@ -2,7 +2,7 @@
 #include <conio.h>
 #include "../class/Sistema.h"
 #include "../class/Clientes.h"
-#define RESET "\033[0m" // Restaura el color original de la terminal
+#define RESET "\033[0m"
 #define ROJO "\033[31m"
 #define NEGRITA "\033[1m"
 using namespace std;
@@ -12,8 +12,9 @@ Sistema::Sistema(){
 }
 
 void Sistema::iniciarSistema(){
-  int opcion;
-  do
+  // int opcion;
+  this->menuClientes();
+  /*do
   {
     this->mostrarMenuPrincipal();
     cin >> opcion;
@@ -27,7 +28,7 @@ void Sistema::iniciarSistema(){
     switch (opcion)
     {
       case 1:
-        this->menuClientes();
+        
         break;
       case 2:
         //this->menuProductos();
@@ -42,42 +43,39 @@ void Sistema::iniciarSistema(){
         break;
     }
     
-  } while (opcion != 4);
+  } while (opcion != 4);*/
   
   
 }
 
-void Sistema::mostrarMenuPrincipal(){
-  cout << endl << endl;
-  cout << "========================================" << endl;
-  cout << "           SISTEMA - Menu Principal     " << endl;
-  cout << "========================================" << endl;
-  cout << "  1) Gestionar Clientes   - Administrar clientes" << endl;
-  cout << "  2) Gestionar Productos  - Administrar productos" << endl;
-  cout << "  3) Realizar Ventas      - Procesar una venta" << endl;
-  cout << "  4) Salir                - Salir del sistema" << endl;
-  cout << "----------------------------------------" << endl;
-  cout << "Ingrese una opción (1-4): ";
-}
+// void Sistema::mostrarMenuPrincipal(){
+//   cout << endl << endl;
+//   cout << "========================================" << endl;
+//   cout << "           SISTEMA - Menu Principal     " << endl;
+//   cout << "========================================" << endl;
+//   cout << "  1) Gestionar Clientes   - Administrar clientes" << endl;
+//   cout << "  2) Gestionar Productos  - Administrar productos" << endl;
+//   cout << "  3) Realizar Ventas      - Procesar una venta" << endl;
+//   cout << "  4) Salir                - Salir del sistema" << endl;
+//   cout << "----------------------------------------" << endl;
+//   cout << "Ingrese una opción (1-4): ";
+// }
 
+//Agregar el apartado de mostrar los mejores clientes y mostrar clientes por rango de edad
 void Sistema::menuClientes(){
+
   int opcion;
   Clientes clientes;
   do
   {
     this->mostrarMenuClientes();
     
-    if (!(cin >> opcion)) {
-      cout << "Entrada inválida. Limpiando y volviendo al menú." << endl;
-      cin.clear();
-      cin.ignore(10000, '\n');
-      continue;
-    }
+    cin >> opcion;
 
-    if (opcion < 1 || opcion > 4) // El rango es 1-4. Quitamos el 0.
+    if (opcion < 1 || opcion > 4)
     {
       this->mostrarError("Opción inválida. Por favor, ingrese una opción válida.");
-      continue; // Vuelve al inicio del bucle.
+      continue; 
     }
 
     switch (opcion)
@@ -102,7 +100,8 @@ void Sistema::menuClientes(){
         }
         break;
       case 4:
-        this->mostrarMenuPrincipal();
+        // this->mostrarMenuPrincipal();
+
         break;
       default:
         break;
@@ -115,12 +114,14 @@ void Sistema::menuClientes(){
 void Sistema::mostrarMenuClientes(){
   cout << endl << endl;
   cout << "========================================" << endl;
-  cout << "           SISTEMA - Menu de Clientes    " << endl;
+  cout << "               SISTEMA    " << endl;
   cout << "========================================" << endl;
   cout << "  1) Agregar Cliente    - Registrar un nuevo cliente" << endl;
   cout << "  2) Listar Clientes    - Mostrar todos los clientes" << endl;
   cout << "  3) Editar Cliente     - Modificar datos de un cliente" << endl;
-  cout << "  4) Volver             - Regresar al menú principal" << endl;
+  cout << "  4) Mejores Clientes   - Mostrar los clientes que más compran" << endl;
+  cout << "  5) Clientes por rango de edad     - Modificar datos de un cliente" << endl;
+  cout << "  6) Volver             - Salir de la aplicacion" << endl;
   cout << "----------------------------------------" << endl;
   cout << "Ingrese una opción (1-4): ";
 }
@@ -129,8 +130,8 @@ void Sistema::mostrarError(const string& mensaje) {
     cout << "\n" << NEGRITA << ROJO 
          << "========================================" << RESET << endl;
     
-    cout << NEGRITA << ROJO << " [ ERROR ] " << RESET // Texto [ ERROR ]
-         << NEGRITA << ROJO << mensaje << RESET << endl; // El mensaje de error
+    cout << NEGRITA << ROJO << " [ ERROR ] " << RESET 
+         << NEGRITA << ROJO << mensaje << RESET << endl;
          
     cout << NEGRITA << ROJO 
          << "========================================" << RESET << endl;

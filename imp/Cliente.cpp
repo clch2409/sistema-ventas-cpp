@@ -9,6 +9,7 @@ Cliente::Cliente(){
 
 };
 
+//Agregar edad y totalCompras al constructor
 Cliente::Cliente(int id, const string& nombre, const string& apPaterno, const string& apMaterno, const string& telefono){
   this->id = id;
   this->nombre = nombre;
@@ -17,6 +18,7 @@ Cliente::Cliente(int id, const string& nombre, const string& apPaterno, const st
   this->telefono = telefono;
 }
 
+//Agregar edad y totalCompras en mostrarInfo
 void Cliente::mostrarInfo() const{
   cout << left << setw(5) << this->getId()
        << setw(20) << this->getNombre()
@@ -25,6 +27,7 @@ void Cliente::mostrarInfo() const{
        << setw(15) << this->getTelefono() << "\n";
 }
 
+//Agregar los métodos set y get de edad y totalCompras
 void Cliente::setId(int id){
   this->id = id;
 };

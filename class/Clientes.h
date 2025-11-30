@@ -13,5 +13,8 @@ class Clientes{
     Cliente* buscarClientePorId(int id);
     void editarCliente();
     bool verificarClientesIngresados();
+    //Implementar las siguientes funciones
+    void mostrarMejoresClientes();
+    void mostrarClientesPorRangoEdad(int edadMin, int edadMax);
 
 };
