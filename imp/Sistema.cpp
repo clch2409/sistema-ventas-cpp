@@ -62,6 +62,7 @@ void Sistema::iniciarSistema(){
 // }
 
 //Agregar el apartado de mostrar los mejores clientes y mostrar clientes por rango de edad
+//Tomar en cuenta que siempre se deben de registrar clientes antes de mostrar clientes por rango de edad o mejores clientes
 void Sistema::menuClientes(){
 
   int opcion;
@@ -72,7 +73,7 @@ void Sistema::menuClientes(){
     
     cin >> opcion;
 
-    if (opcion < 1 || opcion > 4)
+    if (opcion < 1 || opcion > 6)
     {
       this->mostrarError("Opción inválida. Por favor, ingrese una opción válida.");
       continue; 
@@ -91,6 +92,7 @@ void Sistema::menuClientes(){
          this->mostrarError("No hay clientes ingresados en el sistema. Por favor, agregue clientes primero.");
         }
         break;
+
       case 3:
         if (clientes.verificarClientesIngresados()){
           clientes.editarCliente();
@@ -99,31 +101,43 @@ void Sistema::menuClientes(){
           this->mostrarError("No hay clientes ingresados en el sistema. Por favor, agregue clientes primero.");
         }
         break;
-      case 4:
-        // this->mostrarMenuPrincipal();
 
+      case 4:
+        if(clientes.verificarClientesIngresados()){
+          clientes.mostrarMejoresClientes();
+        }
+        else{
+          this->mostrarError("No hay clientes ingresados en el sistema. Por favor, agregue clientes primero.");
+        }
         break;
+      //(SANDRO)case 5:
+  
       default:
         break;
+      case 6:
+        cout << "Gracias por usar nuestro sistema, vuelva pronto..." << endl;
+        
+        break;
+
     }
     
-  } while (opcion != 4);
+  } while (opcion != 6);
 
 }
 
 void Sistema::mostrarMenuClientes(){
   cout << endl << endl;
-  cout << "========================================" << endl;
-  cout << "               SISTEMA    " << endl;
-  cout << "========================================" << endl;
-  cout << "  1) Agregar Cliente    - Registrar un nuevo cliente" << endl;
-  cout << "  2) Listar Clientes    - Mostrar todos los clientes" << endl;
-  cout << "  3) Editar Cliente     - Modificar datos de un cliente" << endl;
-  cout << "  4) Mejores Clientes   - Mostrar los clientes que más compran" << endl;
+  cout << "============================================================================" << endl;
+  cout << "                                   SISTEMA    " << endl;
+  cout << "============================================================================" << endl;
+  cout << "  1) Agregar Cliente                - Registrar un nuevo cliente" << endl;
+  cout << "  2) Listar Clientes                - Mostrar todos los clientes" << endl;
+  cout << "  3) Editar Cliente                 - Modificar datos de un cliente" << endl;
+  cout << "  4) Mejores Clientes               - Mostrar los clientes que más compran" << endl;
   cout << "  5) Clientes por rango de edad     - Modificar datos de un cliente" << endl;
-  cout << "  6) Volver             - Salir de la aplicacion" << endl;
-  cout << "----------------------------------------" << endl;
-  cout << "Ingrese una opción (1-4): ";
+  cout << "  6) Volver                         - Salir de la aplicacion" << endl;
+  cout << "----------------------------------------------------------------------------" << endl;
+  cout << "Ingrese una opción (1-6): ";
 }
 
 void Sistema::mostrarError(const string& mensaje) {

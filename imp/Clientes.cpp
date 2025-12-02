@@ -1,3 +1,4 @@
+#include <algorithm> 
 #include <iostream>
 #include <string>
 #include <cstdlib>
@@ -11,12 +12,15 @@ using namespace std;
 Sistema sistema;
 
 //Agregar las restricciones de edad y totalCompras en la edición
+
 void Clientes::agregarClientes(){
   this->clientesIngresados++;
   Cliente c;
 
   int id = this->clientesIngresados;
   std::string nombre, apPaterno, apMaterno, telefono, confirmar = "N";
+  int edad = 0;
+  float totalCompras = 0;
 
   do{
     std::cout << "=====================================\n";
@@ -48,6 +52,17 @@ void Clientes::agregarClientes(){
       if (telefono.empty()) sistema.mostrarError("El teléfono no puede estar vacío. Intente de nuevo.");
     } while (telefono.empty());
 
+    do{
+      cout << "Ingrese la edad del cliente: ";
+      cin >> edad;
+    }while (edad<=0);
+
+    do{
+      cout <<"Ingrese el monto acumulado de compras (S/.): ";
+      cin >> totalCompras;
+    }while(totalCompras<0);
+    cin.ignore(); // Limpiar el buffer de entrada
+    
     do
     {
       //Agregar edad y totalCompras en el resumen OJO: No colocar TOTAL COMPRAS, sino Compras Mensuales
@@ -59,7 +74,9 @@ void Clientes::agregarClientes(){
       std::cout << left << setw(20) << "Nombre:" << nombre << "\n";
       std::cout << left << setw(20) << "Apellido paterno:" << apPaterno << "\n";
       std::cout << left << setw(20) << "Apellido materno:" << apMaternoDisplay << "\n";
-      std::cout << left << setw(20) << "Teléfono:" << telefono << "\n\n";
+      std::cout << left << setw(20) << "Teléfono:" << telefono << "\n";
+      std::cout << left << setw(20) << "Edad:" << edad << "\n";
+      std::cout << left << setw(20) << "Compras Mensuales:" << "S/." << totalCompras << "\n\n";
       std::cout << "----------------------------------------\n";
       std::cout << "¿Confirma que los datos son correctos? (S/N): ";
       std::getline(cin, confirmar);
@@ -81,20 +98,25 @@ void Clientes::agregarClientes(){
   c.setApPaterno(apPaterno);
   c.setApMaterno(apMaterno);
   c.setTelefono(telefono);
-
+  c.setEdad(edad);                   //M SET EDAD
+  c.setTotalCompras(totalCompras);   //M SET TOTAL COMPRAS
   this->clientes.push_back(c);
 };
 
-Cliente* Clientes::buscarClientePorId(int id){
-  for (Cliente& cliente : this->clientes){
-    if (cliente.getId() == id){
-      return &cliente;
+Cliente Clientes::buscarClientePorId(int id){
+int i;
+Cliente cliente;
+  for (i = 0; i < this->clientes.size(); i++){
+    if (clientes[i].getId() == id){
+      return clientes[i];
     }
   }
-  return nullptr;
+  cliente.setId(0);
+  return cliente;
 }
 
 void Clientes::listarClientes(){
+	int i;
   // Agregar en el encabezado la edad y totalCompras
   std::cout << "\n=====================================\n";
   std::cout << "        LISTA DE CLIENTES        \n";
@@ -105,10 +127,13 @@ void Clientes::listarClientes(){
        << setw(20) << "NOMBRE" 
        << setw(20) << "APELLIDO PATERNO" 
        << setw(20) << "APELLIDO MATERNO" 
-       << setw(15) << "TELEFONO" << "\n";
+       << setw(15) << "TELEFONO" 
+       << setw(15) << "EDAD"
+       << setw(20) << "COMPRAS MENSUALES" << "\n";
+       
   std::cout << "----------------------------------------------------------------------\n";
-  for (const Cliente& cliente : this->clientes){
-    cliente.mostrarInfo();
+  for (i = 0; i < this->clientes.size(); i++){
+    clientes[i].mostrarInfo();
     std::cout << "--------------------------------------------------------------------\n";
   }
   std::cout << "Presione Enter para continuar...";
@@ -122,10 +147,11 @@ bool Clientes::verificarClientesIngresados(){
 
 void Clientes::editarCliente(){
   //Agregar las variables de edad y totalCompras
-  int i, id;
+  int i, id, edad;
   this->listarClientes();
   std::string nombre, apPaterno, apMaterno, telefono, confirmar = "N";
-  Cliente* cEncontrado = nullptr;
+  float totalCompras;
+  Cliente cEncontrado;
   do
   {
     std::cout << "Ingrese el ID del cliente que desea editar: ";
@@ -133,17 +159,17 @@ void Clientes::editarCliente(){
     
     cEncontrado = buscarClientePorId(id);
 
-    if (cEncontrado == nullptr){
+    if (cEncontrado.getId() == 0){
       sistema.mostrarError("No se encontró un cliente con el ID proporcionado.");
   }
-  } while (cEncontrado == nullptr);
+  } while (cEncontrado.getId() == 0);
 
   //Agregar las restricciones de edad y totalCompras en la edición
   do{
     std::cout << "\n=====================================\n";
   std::cout << "        EDITAR CLIENTE        \n";
   std::cout << "=====================================\n\n";
-  std::cout << "Cliente encontrado con id:" << cEncontrado->getId() << "\n";
+  std::cout << "Cliente encontrado con id:" << cEncontrado.getId() << "\n";
 
     do {
       std::cout << "Ingrese el nombre del cliente: ";
@@ -169,6 +195,16 @@ void Clientes::editarCliente(){
       if (telefono.empty()) sistema.mostrarError("El teléfono no puede estar vacío. Intente de nuevo.");
     } while (telefono.empty());
 
+    do{
+      cout << "Ingrese la edad del cliente: ";
+      cin >> edad;
+    } while (edad <= 0);
+
+    do{
+      cout << "Ingrese las compras mensuales del cliente: ";
+      cin >> totalCompras;
+    } while (totalCompras < 0);
+
     //Agregar edad y totalCompras en el resumen OJO: No colocar TOTAL COMPRAS, sino Compras Mensuales
     std::cout << "\n========================================\n";
     std::cout << "          RESUMEN DEL CLIENTE ACTUALIZADO     \n";
@@ -179,6 +215,8 @@ void Clientes::editarCliente(){
     std::cout << left << setw(20) << "Apellido paterno:" << apPaterno << "\n";
     std::cout << left << setw(20) << "Apellido materno:" << apMaternoDisplay << "\n";
     std::cout << left << setw(20) << "Teléfono:" << telefono << "\n\n";
+    std::cout << left << setw(20) << "Edad:" << edad << "\n";
+    std::cout << left << setw(20) << "Compras Mensuales:" << "S/." << totalCompras << "\n\n";
     std::cout << "----------------------------------------\n";
     std::cout << "¿Confirma que los datos son correctos? (S/N): ";
     std::getline(cin, confirmar);
@@ -190,17 +228,65 @@ void Clientes::editarCliente(){
   while(confirmar != "S");
 
   // Agregar la actualización de edad y totalCompras
-  cEncontrado->setNombre(nombre);
-  cEncontrado->setApPaterno(apPaterno);
-  cEncontrado->setApMaterno(apMaterno);
-  cEncontrado->setTelefono(telefono);
+  cEncontrado.setNombre(nombre);
+  cEncontrado.setApPaterno(apPaterno);
+  cEncontrado.setApMaterno(apMaterno);
+  cEncontrado.setTelefono(telefono);
 
   for (i = 0; i < this->clientes.size(); i++){
     if (this->clientes[i].getId() == id){
-      this->clientes[i] = *cEncontrado;
+      this->clientes[i] = cEncontrado;
       break;
     }
   }
+}
+
+
+
+bool compararPorCompras(Cliente a,Cliente b){
+  return a.getTotalCompras() > b.getTotalCompras();
+}
+
+
+
+void Clientes::mostrarMejoresClientes() {
+    if (this->clientes.empty()) {
+        sistema.mostrarError("No hay clientes registrados.");
+        return;
+    }
+
+    // 1. Creamos una copia para no desordenar la lista original por ID
+    vector<Cliente> ranking = this->clientes;
+
+    // 2. Usamos el algoritmo sort (ordenar) de la librería estándar
+    // Explicación: Compara todos los elementos usando nuestra regla de "quien compró más"
+    sort(ranking.begin(), ranking.end(),compararPorCompras);
+
+    std::cout << "\n========================================\n";
+    std::cout << "        TOP MEJORES CLIENTES (VIP)      \n";
+    std::cout << "========================================\n\n";
+    
+    std::cout << left << setw(5) << "RANK" 
+              << setw(20) << "NOMBRE" 
+              << setw(20) << "TOTAL COMPRADO" << "\n";
+    std::cout << "----------------------------------------\n";
+
+    // 3. Mostramos solo los 3 primeros (o menos si hay pocos)
+    int limite = ranking.size() < 3 ? ranking.size() : 3;
+
+    for (int i = 0; i < limite; i++) {
+        std::cout << left << setw(5) << (i + 1) // El puesto (1, 2, 3)
+                  << setw(20) << ranking[i].getNombre() + " " + ranking[i].getApPaterno()
+                  << setw(20) << "S/." + (int)ranking[i].getTotalCompras() << "\n";
+    }
+    
+    // Si hay un cliente "Estrella" (el primero), le damos un mensaje especial
+    if (ranking.size() > 0) {
+        cout << "\n FELICITACIONES AL CLIENTE ESTRELLA: " << ranking[0].getNombre() << "!\n";
+    }
+
+    std::cout << "\nPresione Enter para volver...";
+    getche();
 }
 
 //Implementar mostrarMejoresClientes y mostrarClientesPorRangoEdad

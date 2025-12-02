@@ -6,64 +6,50 @@
 using namespace std;
 
 Cliente::Cliente(){
-
+    this->totalCompras = 0;
+    this->edad = 0;
 };
 
-//Agregar edad y totalCompras al constructor
-Cliente::Cliente(int id, const string& nombre, const string& apPaterno, const string& apMaterno, const string& telefono){
+// Constructor actualizado
+Cliente::Cliente(int id, std::string nombre, std::string apPaterno, std::string apMaterno, std::string telefono, float totalCompras){
   this->id = id;
   this->nombre = nombre;
   this->apPaterno = apPaterno;
   this->apMaterno = apMaterno;
   this->telefono = telefono;
+  this->totalCompras = totalCompras;
 }
 
-//Agregar edad y totalCompras en mostrarInfo
-void Cliente::mostrarInfo() const{
+void Cliente::mostrarInfo(){
   cout << left << setw(5) << this->getId()
        << setw(20) << this->getNombre()
        << setw(20) << this->getApPaterno()
        << setw(20) << this->getApMaterno()
-       << setw(15) << this->getTelefono() << "\n";
+       << setw(20) << this->getTelefono() 
+       << setw(15) << this->getEdad()
+       << setw(20) << "S/." + (int)this->totalCompras << "\n";
 }
 
-//Agregar los métodos set y get de edad y totalCompras
-void Cliente::setId(int id){
-  this->id = id;
-};
+// Setters y Getters (Asegúrate de tener TODOS estos)
+void Cliente::setId(int id){ this->id = id; };
+int Cliente::getId(){ return this->id; };
 
-int Cliente::getId() const{
-  return this->id;
-};
+void Cliente::setNombre( std::string nombre){ this->nombre = nombre; };
+std::string Cliente::getNombre(){ return this->nombre; };
 
-void Cliente::setNombre(const std::string nombre){
-  this->nombre = nombre;
-};
+void Cliente::setApPaterno( std::string apPaterno){ this->apPaterno = apPaterno; };
+std::string Cliente::getApPaterno() { return this->apPaterno; };
 
-void Cliente::setApPaterno(const std::string apPaterno){
-  this->apPaterno = apPaterno;
-};
+void Cliente::setApMaterno( std::string apMaterno){ this->apMaterno = apMaterno; };
+std::string Cliente::getApMaterno(){ return this->apMaterno; };
 
-void Cliente::setApMaterno(const std::string apMaterno){
-  this->apMaterno = apMaterno;
-};
+void Cliente::setTelefono( std::string telefono){ this->telefono = telefono; };
+std::string Cliente::getTelefono(){ return this->telefono; };
 
-void Cliente::setTelefono(const std::string telefono){
-  this->telefono = telefono;
-};
+// --- ESTOS SON LOS QUE PODRIAN FALTAR ---
+void Cliente::setTotalCompras(float compras) { this->totalCompras = compras; }
+float Cliente::getTotalCompras() { return this->totalCompras; }
 
-std::string Cliente::getNombre() const{
-  return this->nombre;
-};
-
-std::string Cliente::getApPaterno() const{
-  return this->apPaterno;
-};
-
-std::string Cliente::getApMaterno() const{
-  return this->apMaterno;
-};
-
-std::string Cliente::getTelefono() const{
-  return this->telefono;
-};
+void Cliente::setEdad(int edad) { this->edad = edad; }
+int Cliente::getEdad() { return this->edad; }
+// ----------------------------------------

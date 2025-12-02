@@ -5,12 +5,13 @@ using namespace std;
 class Clientes{
   private:
     vector<Cliente> clientes;
-    int clientesIngresados = 0;
+    
   
   public:
+  	int clientesIngresados = 0;
     void agregarClientes();
     void listarClientes();
-    Cliente* buscarClientePorId(int id);
+    Cliente buscarClientePorId(int id);
     void editarCliente();
     bool verificarClientesIngresados();
     //Implementar las siguientes funciones
