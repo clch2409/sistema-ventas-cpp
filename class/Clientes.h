@@ -9,13 +9,20 @@ class Clientes{
   
   public:
   	int clientesIngresados = 0;
+    
     void agregarClientes();
+
     void listarClientes();
+
     Cliente buscarClientePorId(int id);
+
     void editarCliente();
+
     bool verificarClientesIngresados();
+
     //Implementar las siguientes funciones
     void mostrarMejoresClientes();
-    void mostrarClientesPorRangoEdad(int edadMin, int edadMax);
 
+    void mostrarClientesPorRangoEdad(int edadMin, int edadMax);
+  
 };

@@ -14,57 +14,11 @@ Sistema::Sistema(){
 void Sistema::iniciarSistema(){
   // int opcion;
   this->menuClientes();
-  /*do
-  {
-    this->mostrarMenuPrincipal();
-    cin >> opcion;
-
-    if (opcion < 1 || opcion > 4)
-    {
-      this->mostrarError("Opción inválida. Por favor, ingrese una opción válida.");      
-      continue; 
-    }
-
-    switch (opcion)
-    {
-      case 1:
-        
-        break;
-      case 2:
-        //this->menuProductos();
-        break;
-      case 3:
-        //this->realizarVenta();
-        break;
-      case 4:
-        cout << "Saliendo del sistema. ¡Hasta luego!" << endl;
-        break;
-      default:
-        break;
-    }
-    
-  } while (opcion != 4);*/
-  
-  
+ 
 }
 
-// void Sistema::mostrarMenuPrincipal(){
-//   cout << endl << endl;
-//   cout << "========================================" << endl;
-//   cout << "           SISTEMA - Menu Principal     " << endl;
-//   cout << "========================================" << endl;
-//   cout << "  1) Gestionar Clientes   - Administrar clientes" << endl;
-//   cout << "  2) Gestionar Productos  - Administrar productos" << endl;
-//   cout << "  3) Realizar Ventas      - Procesar una venta" << endl;
-//   cout << "  4) Salir                - Salir del sistema" << endl;
-//   cout << "----------------------------------------" << endl;
-//   cout << "Ingrese una opción (1-4): ";
-// }
-
-//Agregar el apartado de mostrar los mejores clientes y mostrar clientes por rango de edad
-//Tomar en cuenta que siempre se deben de registrar clientes antes de mostrar clientes por rango de edad o mejores clientes
 void Sistema::menuClientes(){
-
+  
   int opcion;
   Clientes clientes;
   do
@@ -83,6 +37,7 @@ void Sistema::menuClientes(){
     {
       case 1:
         clientes.agregarClientes();
+         // Limpiar el buffer de entrada
         break;
       case 2:
         if (clientes.verificarClientesIngresados()){
@@ -102,21 +57,41 @@ void Sistema::menuClientes(){
         }
         break;
 
-      case 4:
-        if(clientes.verificarClientesIngresados()){
-          clientes.mostrarMejoresClientes();
-        }
-        else{
-          this->mostrarError("No hay clientes ingresados en el sistema. Por favor, agregue clientes primero.");
-        }
-        break;
-      //(SANDRO)case 5:
-  
-      default:
-        break;
-      case 6:
+    case 4:
+      if(clientes.verificarClientesIngresados()){
+        clientes.mostrarMejoresClientes();
+      }
+      else{
+        this->mostrarError("No hay clientes ingresados en el sistema. Por favor, agregue clientes primero.");
+      }
+      break;
+
+    case 5:
+      if(clientes.verificarClientesIngresados()){
+          int min, max;
+          cout << "Ingrese la edad mínima: ";
+          cin >> min;
+          cout << "Ingrese la edad máxima: ";
+          cin >> max;
+          
+          // Validamos que el rango sea lógico (min > 0 y max >= min)
+          if (min > 0 && max >= min) {
+              clientes.mostrarClientesPorRangoEdad(min, max);
+          } else {
+              this->mostrarError("Rango de edad no válido. Intente nuevamente.");
+          }
+      }
+      else{
+        this->mostrarError("No hay clientes ingresados en el sistema. Por favor, agregue clientes primero.");
+      }
+      break;
+
+    case 6:
         cout << "Gracias por usar nuestro sistema, vuelva pronto..." << endl;
-        
+          
+        break;
+      default:
+      cout<<"Opcción no válida"<<endl;
         break;
 
     }
@@ -142,13 +117,13 @@ void Sistema::mostrarMenuClientes(){
 
 void Sistema::mostrarError(const string& mensaje) {
     cout << "\n" << NEGRITA << ROJO 
-         << "========================================" << RESET << endl;
+         << "=======================================================================================" << RESET << endl;
     
     cout << NEGRITA << ROJO << " [ ERROR ] " << RESET 
          << NEGRITA << ROJO << mensaje << RESET << endl;
          
     cout << NEGRITA << ROJO 
-         << "========================================" << RESET << endl;
+         << "=======================================================================================" << RESET << endl;
     
     cout << "Presione Enter para continuar...";
     getche();

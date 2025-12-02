@@ -1,5 +1,6 @@
 #include "../class/Cliente.h"
 #include <iomanip>
+#include <sstream>
 #include <iostream>
 #include <string>
 
@@ -11,24 +12,45 @@ Cliente::Cliente(){
 };
 
 // Constructor actualizado
-Cliente::Cliente(int id, std::string nombre, std::string apPaterno, std::string apMaterno, std::string telefono, float totalCompras){
-  this->id = id;
-  this->nombre = nombre;
-  this->apPaterno = apPaterno;
-  this->apMaterno = apMaterno;
-  this->telefono = telefono;
-  this->totalCompras = totalCompras;
+Cliente::Cliente(int id, std::string nombre, std::string apPaterno, std::string apMaterno
+  ,std::string telefono,int edad,
+  float totalCompras){
+    this->id = id;
+    this->nombre = nombre;
+    this->apPaterno = apPaterno;
+    this->apMaterno = apMaterno;
+    this->telefono = telefono;
+    this->edad = edad;
+    this->totalCompras = totalCompras;
 }
 
+
+
+
+
 void Cliente::mostrarInfo(){
-  cout << left << setw(5) << this->getId()
-       << setw(20) << this->getNombre()
-       << setw(20) << this->getApPaterno()
-       << setw(20) << this->getApMaterno()
-       << setw(20) << this->getTelefono() 
-       << setw(15) << this->getEdad()
-       << setw(20) << "S/." + (int)this->totalCompras << "\n";
+
+  // Formatear monto de compras para que se alinee correctamente y muestre decimales
+      std::ostringstream _monto_ss;
+      _monto_ss << std::fixed << std::setprecision(2) << this->totalCompras;
+      std::string montoStr = std::string("S/.") + _monto_ss.str();
+
+      cout << left << setw(5) << this->getId()
+      
+         << setw(20) << this->getNombre()
+
+         << setw(20) << this->getApPaterno()
+
+         << setw(20) << this->getApMaterno()
+
+         << setw(15) << this->getTelefono()
+
+         << setw(15) << this->getEdad()
+
+         << setw(20) << montoStr << "\n";
 }
+
+
 
 // Setters y Getters (Asegúrate de tener TODOS estos)
 void Cliente::setId(int id){ this->id = id; };

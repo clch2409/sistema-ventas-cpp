@@ -3,6 +3,7 @@
 #include <string>
 #include <cstdlib>
 #include <iomanip>
+#include <sstream>
 #include <conio.h>
 #include "../class/Clientes.h"
 #include "../class/Sistema.h"
@@ -115,6 +116,7 @@ Cliente cliente;
   return cliente;
 }
 
+
 void Clientes::listarClientes(){
 	int i;
   // Agregar en el encabezado la edad y totalCompras
@@ -122,7 +124,7 @@ void Clientes::listarClientes(){
   std::cout << "        LISTA DE CLIENTES        \n";
   std::cout << "=====================================\n\n";
   std::cout << "Total de clientes registrados: " << this->clientes.size() << "\n\n";
-  std::cout << "-------------------------------------\n";
+  std::cout << "-----------------------------------------------------------------------------------------------------------------------------------------------\n";
   std::cout << left << setw(5) << "ID" 
        << setw(20) << "NOMBRE" 
        << setw(20) << "APELLIDO PATERNO" 
@@ -131,10 +133,10 @@ void Clientes::listarClientes(){
        << setw(15) << "EDAD"
        << setw(20) << "COMPRAS MENSUALES" << "\n";
        
-  std::cout << "----------------------------------------------------------------------\n";
+  std::cout << "-----------------------------------------------------------------------------------------------------------------------------------------------\n";
   for (i = 0; i < this->clientes.size(); i++){
     clientes[i].mostrarInfo();
-    std::cout << "--------------------------------------------------------------------\n";
+    std::cout << "-----------------------------------------------------------------------------------------------------------------------------------------------\n";
   }
   std::cout << "Presione Enter para continuar...";
   getche();
@@ -205,7 +207,7 @@ void Clientes::editarCliente(){
       cin >> totalCompras;
     } while (totalCompras < 0);
 
-    //Agregar edad y totalCompras en el resumen OJO: No colocar TOTAL COMPRAS, sino Compras Mensuales
+    
     std::cout << "\n========================================\n";
     std::cout << "          RESUMEN DEL CLIENTE ACTUALIZADO     \n";
     std::cout << "========================================\n\n";
@@ -217,7 +219,8 @@ void Clientes::editarCliente(){
     std::cout << left << setw(20) << "Teléfono:" << telefono << "\n\n";
     std::cout << left << setw(20) << "Edad:" << edad << "\n";
     std::cout << left << setw(20) << "Compras Mensuales:" << "S/." << totalCompras << "\n\n";
-    std::cout << "----------------------------------------\n";
+    //MODIF SEGUN ESTETICA
+    std::cout << "--------------------------------------------------------------------------------------\n";
     std::cout << "¿Confirma que los datos son correctos? (S/N): ";
     std::getline(cin, confirmar);
     confirmar = toupper(confirmar[0]);
@@ -275,9 +278,16 @@ void Clientes::mostrarMejoresClientes() {
     int limite = ranking.size() < 3 ? ranking.size() : 3;
 
     for (int i = 0; i < limite; i++) {
-        std::cout << left << setw(5) << (i + 1) // El puesto (1, 2, 3)
-                  << setw(20) << ranking[i].getNombre() + " " + ranking[i].getApPaterno()
-                  << setw(20) << "S/." + (int)ranking[i].getTotalCompras() << "\n";
+      // Formatear el monto como string para poder usar setw correctamente
+      std::ostringstream monto_ss;
+      monto_ss << std::fixed << std::setprecision(2) << ranking[i].getTotalCompras();
+      std::string montoStr = std::string("S/.") + monto_ss.str();
+
+      std::string nombreCompleto = ranking[i].getNombre() + " " + ranking[i].getApPaterno();
+
+      std::cout << left << setw(5) << (i + 1) // El puesto (1, 2, 3)
+            << setw(20) << nombreCompleto
+            << setw(20) << montoStr << "\n";
     }
     
     // Si hay un cliente "Estrella" (el primero), le damos un mensaje especial
@@ -290,3 +300,40 @@ void Clientes::mostrarMejoresClientes() {
 }
 
 //Implementar mostrarMejoresClientes y mostrarClientesPorRangoEdad
+void Clientes::mostrarClientesPorRangoEdad(int edadMin, int edadMax) {
+    bool encontrado = false;
+
+    std::cout << "\n========================================\n";
+    std::cout << "   CLIENTES ENTRE " << edadMin << " Y " << edadMax << " AÑOS\n";
+    std::cout << "========================================\n\n";
+
+    // Reutilizamos el encabezado de la tabla para mantener el orden
+    std::cout << left << setw(5) << "ID" 
+              << setw(20) << "NOMBRE" 
+              << setw(20) << "APELLIDO PATERNO" 
+              << setw(20) << "APELLIDO MATERNO" 
+              << setw(15) << "TELEFONO" 
+              << setw(15) << "EDAD"
+              << setw(20) << "COMPRAS MENSUALES" << "\n";
+
+              //MOD ESTETICA
+    std::cout << "-------------------------------------------------------------------------------------------------------------------------------------------\n";
+
+    // Recorremos el vector de clientes
+    for (int i = 0; i < this->clientes.size(); i++) {
+        int edadCliente = clientes[i].getEdad();
+        
+        // Verificamos si la edad está dentro del rango (inclusivo)
+        if (edadCliente >= edadMin && edadCliente <= edadMax) {
+             clientes[i].mostrarInfo();
+             encontrado = true;
+        }
+    }
+
+    if (!encontrado) {
+        std::cout << "\nNo se encontraron clientes en ese rango de edad.\n";
+    }
+
+    std::cout << "\nPresione Enter para continuar...";
+    getche();
+}
